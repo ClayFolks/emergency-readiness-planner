@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "hazards": [
+    {
+      "id": "hurricane",
+      "name": "Hurricane / Tropical Storm",
+      "recommendedDays": 7,
+      "waterMultiplier": 1.25,
+      "powerRisk": "High (3–10 day grid outage)",
+      "evacuationLikelihood": "High",
+      "priorityCategories": [
+        "Water",
+        "Documents",
+        "Power",
+        "Shelter",
+        "Medical"
+      ],
+      "notes": "Fill bathtubs/bladders before landfall, stage waterproof document pouch, and pre-cool refrigerator/freezer."
+    },
+    {
+      "id": "winter-storm",
+      "name": "Severe Winter Storm / Ice",
+      "recommendedDays": 7,
+      "waterMultiplier": 1.1,
+      "powerRisk": "High (heating & pipe-freeze risk)",
+      "evacuationLikelihood": "Low–Moderate",
+      "priorityCategories": [
+        "Shelter",
+        "Power",
+        "Water",
+        "Food",
+        "Tools"
+      ],
+      "notes": "Know main water shutoff to prevent burst pipes, keep non-electric heat/thermal layers ready, never run generators indoors."
+    },
+    {
+      "id": "wildfire",
+      "name": "Wildfire / Smoke Evacuation",
+      "recommendedDays": 3,
+      "waterMultiplier": 1.15,
+      "powerRisk": "Moderate–High (PSPS shutoffs)",
+      "evacuationLikelihood": "Critical (15-min go-bag)",
+      "priorityCategories": [
+        "Go-Bag",
+        "Documents",
+        "Comms",
+        "Medical",
+        "Water"
+      ],
+      "notes": "Keep go-bags under 15% body weight, pack N95/P100 respirators, pre-plan two opposite-direction evacuation routes."
+    },
+    {
+      "id": "earthquake",
+      "name": "Earthquake",
+      "recommendedDays": 14,
+      "waterMultiplier": 1.3,
+      "powerRisk": "High (infrastructure disruption)",
+      "evacuationLikelihood": "Moderate",
+      "priorityCategories": [
+        "Shutoffs",
+        "Water",
+        "Medical",
+        "Tools",
+        "Shelter"
+      ],
+      "notes": "Stage non-sparking gas shutoff wrench at meter, keep sturdy shoes & headlamp beside every bed, expect delayed municipal water."
+    },
+    {
+      "id": "power-outage",
+      "name": "Extended Grid / Power Outage",
+      "recommendedDays": 7,
+      "waterMultiplier": 1,
+      "powerRisk": "Critical (medical & cold-chain)",
+      "evacuationLikelihood": "Low",
+      "priorityCategories": [
+        "Power",
+        "Medical",
+        "Food",
+        "Comms",
+        "Water"
+      ],
+      "notes": "Prioritize medical device Wh budgets (CPAP, insulin coolers), rotate freezer packs, and maintain NOAA weather radio."
+    }
+  ]
+}

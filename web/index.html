@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency &amp; Disaster Readiness Planner — ClayFolks</title>
+  <meta name="description" content="Audit-ready household emergency and disaster readiness planner: water, calories, backup power Wh, FIFO expiration rotation, go-bag weight checks, utility shutoffs, and offline printable binder." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="print-only">
+      <h1 style="margin:0;font-size:20px;">Household Emergency &amp; Disaster Readiness Binder</h1>
+      <p id="print-meta" style="margin:4px 0 0;font-size:12px;color:#475569;"></p>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 5.5V12C20 17.2 16.5 20.8 12 22C7.5 20.8 4 17.2 4 12V5.5L12 2Z" stroke="#38bdf8" stroke-width="1.8"/>
+            <path d="M12 7.5V16.5M7.5 12H16.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Emergency &amp; Disaster Readiness Planner</h1>
+          <p class="brand-sub">Offline Household Supply Engine · FIFO Rotation · Go-Bag Audit · Printable Binder</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="score-pill" title="Composite Household Readiness Score">
+          <span class="score-dot" id="score-dot"></span>
+          <span>Readiness: <strong id="readiness-score" class="mono">--%</strong></span>
+        </div>
+        <button type="button" class="btn btn-sm" id="theme-toggle" title="Toggle Light/Dark Theme (T)">Light Mode</button>
+        <div id="pro-slot"></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Planner sections">
+      <button type="button" class="tab-btn active" data-tab="supplies" role="tab" aria-selected="true">1. Supply Engine</button>
+      <button type="button" class="tab-btn" data-tab="inventory" role="tab">2. Expiration &amp; Rotation <span class="pro-tag" data-pro-badge>PRO</span></button>
+      <button type="button" class="tab-btn" data-tab="gobags" role="tab">3. Go-Bag Weights <span class="pro-tag" data-pro-badge>PRO</span></button>
+      <button type="button" class="tab-btn" data-tab="shutoffs" role="tab">4. Shutoffs &amp; Evac <span class="pro-tag" data-pro-badge>PRO</span></button>
+      <button type="button" class="tab-btn" data-tab="exports" role="tab">5. Binder &amp; Exports <span class="pro-tag" data-pro-badge>PRO</span></button>
+    </nav>
+
+    <!-- TAB 1: SUPPLY ENGINE -->
+    <section class="panel active" id="panel-supplies">
+      <div class="grid-4" id="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Total Water Target</div>
+          <div class="kpi-value" id="kpi-water">--</div>
+          <div class="kpi-sub" id="kpi-water-sub">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Food &amp; Calories</div>
+          <div class="kpi-value" id="kpi-cal">--</div>
+          <div class="kpi-sub" id="kpi-cal-sub">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Backup Power Load</div>
+          <div class="kpi-value" id="kpi-power">--</div>
+          <div class="kpi-sub" id="kpi-power-sub">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Medication Buffer</div>
+          <div class="kpi-value" id="kpi-med">--</div>
+          <div class="kpi-sub" id="kpi-med-sub">--</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Household Profile &amp; Hazard Scenario</h2>
+              <p class="card-note">Adjust headcount, outage duration, and primary hazard multiplier.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="inp-adults">Adults</label><input id="inp-adults" type="number" min="0" max="20" value="2" /></div>
+            <div class="field"><label for="inp-children">Children</label><input id="inp-children" type="number" min="0" max="20" value="1" /></div>
+            <div class="field"><label for="inp-infants">Infants</label><input id="inp-infants" type="number" min="0" max="10" value="0" /></div>
+            <div class="field"><label for="inp-seniors">Seniors</label><input id="inp-seniors" type="number" min="0" max="10" value="0" /></div>
+            <div class="field"><label for="inp-pets">Pets</label><input id="inp-pets" type="number" min="0" max="15" value="1" /></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);">Outage / Autonomy Duration</label>
+            <div class="pill-group" id="duration-pills">
+              <button type="button" class="pill-btn active" data-days="3">3 Days (Free)</button>
+              <button type="button" class="pill-btn" data-days="7">7 Days 🔒</button>
+              <button type="button" class="pill-btn" data-days="14">14 Days 🔒</button>
+              <button type="button" class="pill-btn" data-days="30">30 Days 🔒</button>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <label style="font-size:12px;font-weight:600;color:var(--muted);">Hazard Preset</label>
+            <div class="pill-group" id="hazard-pills"></div>
+            <div class="hazard-banner" id="hazard-notes"></div>
+          </div>
+
+          <div class="check-row">
+            <label class="check-item"><input type="checkbox" id="chk-medical" /> Medical / CPAP / Rx cold-chain needs</label>
+            <label class="check-item"><input type="checkbox" id="chk-diet" /> Allergen / infant / special dietary rations</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Backup Power &amp; Battery Wh Calculator</h2>
+              <p class="card-note">Toggle critical loads to size power stations (LiFePO4) and solar panels.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Use</th><th>Device / Load</th><th>Watts</th><th>Hrs/Day</th><th>Wh/Day</th></tr>
+              </thead>
+              <tbody id="power-tbody"></tbody>
+            </table>
+          </div>
+          <div id="power-summary" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Storage &amp; Ration Breakdown</h2>
+            <p class="card-note">Exact container counts and purification reserves for your household scenario.</p>
+          </div>
+        </div>
+        <div id="supply-breakdown" class="grid-4" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPIRATION & ROTATION -->
+    <section class="panel" id="panel-inventory">
+      <div class="pro-banner" id="inv-pro-banner">
+        <span><strong>Free Preview:</strong> Viewing 10 sample household supplies. Unlock Pro ($4.99) for unlimited inventory, adding/rotating items, and iCal expiration reminders.</span>
+        <button type="button" class="btn btn-primary btn-sm" data-unlock-trigger="Expiration &amp; Rotation Tracker">Unlock Pro</button>
+      </div>
+
+      <div class="grid-4" id="inv-kpi-grid">
+        <div class="kpi"><div class="kpi-label">Expired</div><div class="kpi-value" id="inv-expired" style="color:var(--red);">0</div><div class="kpi-sub">Replace immediately</div></div>
+        <div class="kpi"><div class="kpi-label">Due &le; 30 Days</div><div class="kpi-value" id="inv-due30" style="color:var(--accent);">0</div><div class="kpi-sub">Rotate into pantry</div></div>
+        <div class="kpi"><div class="kpi-label">Due &le; 90 Days</div><div class="kpi-value" id="inv-due90" style="color:var(--blue);">0</div><div class="kpi-sub">Plan restock</div></div>
+        <div class="kpi"><div class="kpi-label">Good (&gt; 90d)</div><div class="kpi-value" id="inv-good" style="color:var(--green);">0</div><div class="kpi-sub">Stocked &amp; verified</div></div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-header">
+          <h2 class="card-title">Add Supply Item to FIFO Tracker</h2>
+        </div>
+        <form id="inv-form" class="form-grid">
+          <div class="field"><label for="inv-name">Item Name</label><input id="inv-name" required placeholder="e.g., 5-Gal Water Jug" /></div>
+          <div class="field">
+            <label for="inv-cat">Category</label>
+            <select id="inv-cat">
+              <option>Food</option><option>Water</option><option>Batteries</option><option>Fire Extinguisher</option><option>Medication</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="inv-qty">Qty</label><input id="inv-qty" type="number" min="1" value="1" required /></div>
+          <div class="field"><label for="inv-unit">Unit</label><input id="inv-unit" value="units" required /></div>
+          <div class="field"><label for="inv-loc">Storage Location</label><input id="inv-loc" placeholder="Garage / Pantry" required /></div>
+          <div class="field"><label for="inv-exp">Expiration Date</label><input id="inv-exp" type="date" required /></div>
+          <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary">+ Add Item</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">FIFO Rotation Queue (Soonest Expiring First)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="inv-search" type="search" placeholder="Filter supplies..." style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12.5px;" />
+            <div class="pill-group" id="inv-filters" style="margin:0;">
+              <button type="button" class="pill-btn active" data-filter="all">All</button>
+              <button type="button" class="pill-btn" data-filter="expired">Expired</button>
+              <button type="button" class="pill-btn" data-filter="due30">Due 30d</button>
+              <button type="button" class="pill-btn" data-filter="due90">Due 90d</button>
+              <button type="button" class="pill-btn" data-filter="good">Good</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Category</th><th>Qty</th><th>Location</th><th>Expires</th><th>Status</th><th class="no-print">Actions</th></tr>
+            </thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GO-BAG WEIGHTS -->
+    <section class="panel" id="panel-gobags">
+      <div class="pro-banner" id="bag-pro-banner">
+        <span><strong>Pro Feature:</strong> Multi-person Go-Bag weight auditing with automatic &gt;15% body-weight warnings. Preview below or unlock Pro to customize loadouts.</span>
+        <button type="button" class="btn btn-primary btn-sm" data-unlock-trigger="Go-Bag Weight &amp; Loadout Builder">Unlock Pro</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Household Go-Bag Profiles</h2>
+            <p class="card-note">Keep evacuation packs at or under 15% of each person's body weight.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="bag-selector-row"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="field"><label for="bag-name">Person Name</label><input id="bag-name" type="text" /></div>
+              <div class="field"><label for="bag-bw">Body Weight (lbs)</label><input id="bag-bw" type="number" min="25" max="400" /></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span id="bag-weight-label">Total: -- lbs (-- kg)</span>
+              <span id="bag-pct-label" class="mono">--% body weight</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="bag-meter-fill" style="width:0%;"></div></div>
+            <div id="bag-alert-box"></div>
+          </div>
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">CATEGORY WEIGHT BREAKDOWN</div>
+            <div class="cat-bars" id="bag-cat-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Pack Contents &amp; Checklist</h2>
+            <span id="bag-packed-count" class="mono" style="font-size:12.5px;color:var(--muted);"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Packed</th><th>Item</th><th>Category</th><th>Weight</th><th class="no-print"></th></tr></thead>
+              <tbody id="bag-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-header"><h2 class="card-title">Add Gear to Go-Bag</h2></div>
+          <form id="bag-item-form" class="form-grid" style="margin-bottom:14px;">
+            <div class="field"><label for="bi-name">Item Name</label><input id="bi-name" required placeholder="e.g., Compact Rain Poncho" /></div>
+            <div class="field">
+              <label for="bi-cat">Category</label>
+              <select id="bi-cat"><option>Water</option><option>Shelter</option><option>Medical</option><option>Docs</option><option>Comms</option><option>Tools</option></select>
+            </div>
+            <div class="field"><label for="bi-lbs">Weight (lbs)</label><input id="bi-lbs" type="number" step="0.1" min="0.1" value="1.0" required /></div>
+            <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary">+ Add Gear</button></div>
+          </form>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;">QUICK-ADD STANDARD PRESETS</div>
+          <div id="bag-presets" class="pill-group"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SHUTOFFS & EVACUATION -->
+    <section class="panel" id="panel-shutoffs">
+      <div class="pro-banner" id="shut-pro-banner">
+        <span><strong>Pro Feature:</strong> Customize and save your home utility shutoff map, evacuation routes, out-of-area ICE contacts, and critical document checklist.</span>
+        <button type="button" class="btn btn-primary btn-sm" data-unlock-trigger="Utility Shutoffs &amp; Evacuation Planner">Unlock Pro</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Home Utility Shutoff Map</h2></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-gas">Main Gas Valve &amp; Non-Sparking Wrench Location</label><textarea id="sh-gas" rows="2"></textarea></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-water">Main Water Shutoff Valve &amp; Curb Key Location</label><textarea id="sh-water" rows="2"></textarea></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-elec">Main Electrical Breaker Panel &amp; Critical Circuits</label><textarea id="sh-elec" rows="2"></textarea></div>
+          <div class="field"><label for="sh-gen">Solar / Generator Disconnect &amp; Fuel Storage Notes</label><textarea id="sh-gen" rows="2"></textarea></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Evacuation Routes, Rally Points &amp; ICE Contacts</h2></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-evac1">Primary Evacuation Route (Heading &amp; Landmarks)</label><input id="sh-evac1" type="text" /></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-evac2">Secondary / Alternate Evacuation Route</label><input id="sh-evac2" type="text" /></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-rally">Local &amp; Regional Rally Points</label><input id="sh-rally" type="text" /></div>
+          <div class="field" style="margin-bottom:10px;"><label for="sh-ice">Out-of-Area ICE Contact (Name, Phone, City)</label><input id="sh-ice" type="text" /></div>
+          <div style="margin-top:12px;">
+            <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">CRITICAL DOCUMENTS CHECKLIST</div>
+            <div id="docs-checklist" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BINDER & EXPORTS -->
+    <section class="panel" id="panel-exports">
+      <div class="pro-banner" id="exp-pro-banner">
+        <span><strong>Pro Feature:</strong> Print your complete offline Emergency Binder PDF, export inventory CSV, generate iCal (.ics) rotation reminders, and save/restore JSON backups.</span>
+        <button type="button" class="btn btn-primary btn-sm" data-unlock-trigger="Offline Binder &amp; Exports">Unlock Pro</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Printable Household Emergency Binder</h2>
+              <p class="card-note">Formats all 4 planner sections into a clean, ink-friendly offline binder for printing or Save as PDF.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-print-binder">Print / Save Emergency Binder (PDF)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Data &amp; Calendar Exports</h2>
+              <p class="card-note">100% local processing — your household data never leaves your browser.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="btn-export-csv">Export Inventory CSV</button>
+            <button type="button" class="btn" id="btn-export-ics">Export Rotation Calendar (.ics)</button>
+            <button type="button" class="btn" id="btn-export-json">Download JSON Backup</button>
+            <label class="btn" style="cursor:pointer;">Restore JSON Backup<input type="file" id="inp-import-json" accept="application/json" hidden /></label>
+          </div>
+          <p id="export-status" style="margin-top:10px;font-size:12.5px;color:var(--green);min-height:18px;"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Copyright (c) 2026 ClayFolks · 100% Offline-Capable · No data leaves your browser.</div>
+      <div class="kbd-hints">
+        <span><kbd>1</kbd>–<kbd>5</kbd> Tabs</span>
+        <span><kbd>T</kbd> Theme</span>
+        <span><kbd>P</kbd> Print Binder</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="license-core.js"></script>
+  <script src="pro-gate.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

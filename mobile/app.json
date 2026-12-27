@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Emergency & Disaster Readiness Planner",
+    "slug": "emergency-readiness-planner",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "description": "Household Emergency & Disaster Readiness Planner for water, food calories, backup power Wh, go-bag weight checks, and expiration rotation. Made by Farbod Yekta.",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.emergencyreadiness"
+    },
+    "android": {
+      "package": "com.clayfolks.emergencyreadiness"
+    }
+  }
+}

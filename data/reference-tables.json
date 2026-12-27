@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "waterGallonsPerDay": {
+    "adult": {
+      "drinking": 1,
+      "sanitation": 0.5
+    },
+    "child": {
+      "drinking": 0.75,
+      "sanitation": 0.4
+    },
+    "infant": {
+      "drinking": 0.5,
+      "sanitation": 0.5
+    },
+    "senior": {
+      "drinking": 1,
+      "sanitation": 0.6
+    },
+    "pet": {
+      "drinking": 0.35,
+      "sanitation": 0.1
+    }
+  },
+  "dailyCalories": {
+    "adult": 2100,
+    "child": 1600,
+    "infant": 850,
+    "senior": 1850,
+    "pet": 450
+  },
+  "litersPerGallon": 3.78541,
+  "defaultAppliances": [
+    {
+      "id": "cpap",
+      "name": "CPAP Machine (DC mode)",
+      "watts": 40,
+      "hoursPerDay": 8,
+      "critical": true,
+      "enabled": false
+    },
+    {
+      "id": "fridge",
+      "name": "Refrigerator (cycling)",
+      "watts": 150,
+      "hoursPerDay": 8,
+      "critical": true,
+      "enabled": true
+    },
+    {
+      "id": "phones",
+      "name": "Smartphones & Power Banks (x2)",
+      "watts": 18,
+      "hoursPerDay": 3,
+      "critical": true,
+      "enabled": true
+    },
+    {
+      "id": "radio",
+      "name": "NOAA Emergency Radio / Comms",
+      "watts": 5,
+      "hoursPerDay": 6,
+      "critical": true,
+      "enabled": true
+    },
+    {
+      "id": "router",
+      "name": "Modem / Wi-Fi Router",
+      "watts": 15,
+      "hoursPerDay": 12,
+      "critical": false,
+      "enabled": true
+    },
+    {
+      "id": "lights",
+      "name": "LED Area Lanterns (x3)",
+      "watts": 12,
+      "hoursPerDay": 6,
+      "critical": false,
+      "enabled": true
+    },
+    {
+      "id": "medcooler",
+      "name": "Medication Mini-Cooler (12V)",
+      "watts": 35,
+      "hoursPerDay": 12,
+      "critical": true,
+      "enabled": false
+    }
+  ],
+  "gobagPresets": [
+    {
+      "name": "Water (3L Hydration Bladder / Bottles)",
+      "category": "Water",
+      "weightLbs": 6.6
+    },
+    {
+      "name": "Water Filter Straw / Squeeze Kit",
+      "category": "Water",
+      "weightLbs": 0.3
+    },
+    {
+      "name": "72-Hour High-Calorie Rations (3600 kcal)",
+      "category": "Water",
+      "weightLbs": 2
+    },
+    {
+      "name": "Emergency Bivy / Thermal Shelter Tarp",
+      "category": "Shelter",
+      "weightLbs": 1.4
+    },
+    {
+      "name": "Compact Sleeping Bag / Wool Blanket",
+      "category": "Shelter",
+      "weightLbs": 2.8
+    },
+    {
+      "name": "IFAK Trauma & First-Aid Kit",
+      "category": "Medical",
+      "weightLbs": 1.8
+    },
+    {
+      "name": "7-Day Prescription Medication Pouch",
+      "category": "Medical",
+      "weightLbs": 0.4
+    },
+    {
+      "name": "N95 / P100 Respirators (5-pack)",
+      "category": "Medical",
+      "weightLbs": 0.3
+    },
+    {
+      "name": "Waterproof Document Pouch + USB + Cash",
+      "category": "Docs",
+      "weightLbs": 0.6
+    },
+    {
+      "name": "NOAA Hand-Crank Radio + Walkie-Talkie",
+      "category": "Comms",
+      "weightLbs": 1.1
+    },
+    {
+      "name": "20,000 mAh Power Bank + Cables",
+      "category": "Comms",
+      "weightLbs": 0.9
+    },
+    {
+      "name": "Headlamp + Spare Lithium Batteries",
+      "category": "Tools",
+      "weightLbs": 0.4
+    },
+    {
+      "name": "Multi-Tool + Heavy Work Gloves + Duct Tape",
+      "category": "Tools",
+      "weightLbs": 1.5
+    },
+    {
+      "name": "Change of Weather-Appropriate Clothes",
+      "category": "Shelter",
+      "weightLbs": 3.2
+    }
+  ]
+}

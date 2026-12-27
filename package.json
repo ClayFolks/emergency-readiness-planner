@@ -1,0 +1,27 @@
+{
+  "name": "emergency-readiness-planner",
+  "version": "1.0.0",
+  "description": "Household Emergency & Disaster Readiness Planner — water, calorie, backup power, FIFO expiration rotation, go-bag weight audit, utility shutoffs, and offline printable binder.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test src/engine.test.mjs",
+    "test:all": "node --test src/engine.test.mjs && python3 -m unittest discover -s python -v",
+    "api:start": "node api/server.mjs"
+  },
+  "keywords": [
+    "emergency-preparedness",
+    "disaster-readiness",
+    "go-bag",
+    "household-planning",
+    "offline-first",
+    "typescript",
+    "python",
+    "sql",
+    "react-native"
+  ],
+  "author": "ClayFolks",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/emergency-readiness-planner.git"
+  }
+}

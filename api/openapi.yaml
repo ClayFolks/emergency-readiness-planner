@@ -1,0 +1,51 @@
+# Made by Farbod Yekta.
+openapi: 3.0.3
+info:
+  title: Emergency & Disaster Readiness Planner API
+  version: 1.0.0
+  description: Local offline-capable REST API for household water/calorie/power calculations, FIFO expiration auditing, go-bag weight checks, and iCal reminder generation.
+servers:
+  - url: http://localhost:8787
+paths:
+  /api/health:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: API status
+  /api/hazards:
+    get:
+      summary: List built-in hazard presets
+      responses:
+        "200":
+          description: Array of hazard presets
+  /api/calculate/supplies:
+    post:
+      summary: Calculate household water, calories, power Wh, and medication buffers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Supply calculation result
+  /api/audit/expiration:
+    post:
+      summary: Run FIFO expiration analysis over inventory items
+      responses:
+        "200":
+          description: Sorted FIFO queue and status counts
+  /api/gobag/evaluate:
+    post:
+      summary: Evaluate go-bag weight and >15% body-weight compliance
+      responses:
+        "200":
+          description: Go-bag load report
+  /api/export/ical:
+    post:
+      summary: Generate RFC 5545 .ics calendar reminders for expiring inventory
+      responses:
+        "200":
+          description: text/calendar payload
