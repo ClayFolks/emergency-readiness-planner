@@ -111,7 +111,8 @@
 
   var pro = window.ClayFolksPro.init({
     app: 'emergency-readiness-planner',
-    buyUrl: 'https://payhip.com/SteadyPagesStudio',
+    buyUrl: 'https://payhip.com/b/yAgK3',
+    buyKofiUrl: 'https://ko-fi.com/s/ddecdd9c8a',
     buyAllUrl: 'https://payhip.com/b/DQT94',
     mount: '#pro-slot',
     freeLabel: 'Free Tier · 3d Planner',

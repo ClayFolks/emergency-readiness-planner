@@ -1,6 +1,6 @@
 // Made by Farbod Yekta.
 import React, { useMemo, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 const Engine = require('../web/engine.js');
 const License = require('../web/license-core.js');
@@ -71,6 +71,8 @@ export default function App() {
         {!isPro && (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Unlock Pro (CF-ERP- or CF-ALL-)</Text>
+            <TouchableOpacity accessibilityRole="link" style={styles.btn} onPress={() => { Linking.openURL('https://payhip.com/b/yAgK3').catch(() => setKeyMsg('Could not open Payhip. Visit https://payhip.com/b/yAgK3')); }}><Text style={styles.btnText}>Buy on Payhip · $4.99</Text></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="link" style={styles.btn} onPress={() => { Linking.openURL('https://ko-fi.com/s/ddecdd9c8a').catch(() => setKeyMsg('Could not open Ko-fi. Visit https://ko-fi.com/s/ddecdd9c8a')); }}><Text style={styles.btnText}>Buy on Ko-fi · $4.99</Text></TouchableOpacity>
             <TextInput style={styles.input} placeholder="CF-ERP-XXXX-XXXX-XXXX" placeholderTextColor="#64748b" autoCapitalize="characters" value={proKey} onChangeText={setProKey} />
             <TouchableOpacity style={styles.btn} onPress={handleActivate}><Text style={styles.btnText}>Activate License Key</Text></TouchableOpacity>
             {!!keyMsg && <Text style={styles.msg}>{keyMsg}</Text>}

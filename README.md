@@ -4,6 +4,8 @@ Audit-ready household emergency and disaster readiness studio — calculate exac
 
 **Live Web App:** https://clayfolks.github.io/emergency-readiness-planner/
 
+**Unlock Pro — $4.99 one-time:** [Buy on Payhip ($4.99)](https://payhip.com/b/yAgK3) · [Buy on Ko-fi ($4.99)](https://ko-fi.com/s/ddecdd9c8a)
+
 ---
 
 ## Languages & Tech Stack
