@@ -138,12 +138,12 @@
     '.cfp-btn-ghost{background:transparent;border-color:rgba(148,163,184,.4);color:inherit}',
     '.cfp-overlay{position:fixed;inset:0;background:rgba(2,6,23,.66);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2147483000}',
     '.cfp-overlay[hidden]{display:none}',
-    '.cfp-modal{width:100%;max-width:440px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;position:relative}',
+    '.cfp-modal{max-height:calc(100vh - 32px);overflow-y:auto;box-sizing:border-box;width:100%;max-width:440px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:22px;font:400 14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;position:relative}',
     '.cfp-modal h2{margin:0 0 4px;font-size:20px;color:#f8fafc}',
     '.cfp-modal p{margin:.35em 0}',
     '.cfp-brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;font-weight:700}',
     '.cfp-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#cbd5e1;font-size:22px;cursor:pointer;line-height:1}',
-    '.cfp-plans{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}',
+    '.cfp-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.cfp-plan[data-cfp=buy-all]{grid-column:1/-1}',
     '.cfp-plan{display:block;text-decoration:none;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:12px;color:#e2e8f0;background:rgba(30,41,59,.7)}',
     '.cfp-plan strong{display:block;font-size:18px;color:#fff}',
     '.cfp-plan span{font-size:12px;color:#cbd5e1}',
@@ -178,6 +178,8 @@
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
+    var buyApp = opts.buyUrl || opts.buyAppUrl || 'https://payhip.com/b/yAgK3';
+    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/s/ddecdd9c8a';
     var lastFocus = null;
 
     var badge = doc.createElement('button');
@@ -196,7 +198,9 @@
         '<h2 id="' + titleId + '">Unlock Pro · ' + esc(ctl.app.name) + '</h2>' +
         '<p class="cfp-status" data-cfp="status"></p>' +
         '<div class="cfp-plans">' +
-          '<a class="cfp-plan cfp-best" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-app" target="_blank" rel="noopener noreferrer" href="' + esc(buyApp) + '"><strong>$4.99</strong><span>Buy on Payhip · Pro license</span></a>' +
+          '<a class="cfp-plan cfp-best" data-cfp="buy-kofi" target="_blank" rel="noopener noreferrer" href="' + esc(buyKofi) + '"><strong>$4.99</strong><span>Buy on Ko-fi · Pro license</span></a>' +
+          '<a class="cfp-plan" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
           '<label for="cfp-key-' + ctl.app.slug + '">License key</label>' +
@@ -222,7 +226,7 @@
       badge.setAttribute('aria-label', s.unlocked ? 'Pro Unlocked. Open license details' : freeLabel + '. Unlock Pro');
       q('[data-cfp="status"]').textContent = s.unlocked
         ? (s.via === 'all' ? 'Pro is unlocked with your All-Access Pass.' : 'Pro is unlocked for ' + ctl.app.name + '.')
-        : 'Enter the license key from your All-Access Pass download. An All-Access Pass key unlocks every ClayFolks app.';
+        : 'Buy a one-time $4.99 Pro license on Payhip or Ko-fi, then enter your CF-ERP- license key. An All-Access Pass (CF-ALL-) key also unlocks Pro.';
       return s;
     }
 
@@ -378,9 +382,11 @@
 /* App configuration: slug, code, name and the live purchase links. */
 (function (root) {
   var CONFIG = {
-    "slug": "debt-snowball-arena",
-    "code": "DSA",
-    "appName": "Debt Payoff Arena",
+    "slug": "emergency-readiness-planner",
+    "code": "ERP",
+    "appName": "Emergency & Disaster Readiness Planner",
+    "buyUrl": "https://payhip.com/b/yAgK3",
+    "buyKofiUrl": "https://ko-fi.com/s/ddecdd9c8a",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };
   root.ClayFolksProConfig = CONFIG;
